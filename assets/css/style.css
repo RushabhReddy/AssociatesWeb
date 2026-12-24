@@ -65,7 +65,7 @@ h1, h2, h3, .h-display {
 h1 { font-size: clamp(38px, 4vw, 56px); }
 h2 { font-size: clamp(30px, 3vw, 42px); }
 h3 { font-size: clamp(24px, 2.2vw, 32px); }
-h4 { font-family: var(--font-head); font-weight: 400; font-size: 24px; letter-spacing: -0.01em; }
+h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); font-weight: 400; font-size: 24px; letter-spacing: -0.01em; line-height: 1.3; }
 .accent { color: var(--orange); }
 .label { color: var(--orange); font-size: 18px; margin-bottom: 18px; display: block; }
 .lede, .muted { color: var(--muted); }
@@ -103,7 +103,7 @@ h4 { font-family: var(--font-head); font-weight: 400; font-size: 24px; letter-sp
 .nav a { padding: 6px 0; transition: color .2s; }
 .nav a:hover, .nav a.is-active { color: var(--orange); }
 .nav .nav__cta { display: none; }
-.header-cta { justify-self: end; }
+.header-cta { justify-self: end; align-self: center; }
 .nav-toggle {
   display: none; justify-self: end; background: none; border: 0; width: 44px; height: 44px;
   cursor: pointer; padding: 10px; color: var(--orange);
@@ -178,7 +178,7 @@ h4 { font-family: var(--font-head); font-weight: 400; font-size: 24px; letter-sp
 .firms { padding: 96px var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 56px; }
 .firm { display: grid; grid-template-columns: 64px 1fr; gap: 32px; align-items: start; }
 .firm img { width: 64px; height: 56px; object-fit: contain; }
-.firm h4 { margin-bottom: 12px; }
+.firm h3 { margin-bottom: 12px; }
 .firm p { color: var(--muted); max-width: 520px; }
 
 /* Approach / process */
@@ -228,9 +228,9 @@ h4 { font-family: var(--font-head); font-weight: 400; font-size: 24px; letter-sp
 .site-footer { border-top: 1px solid var(--line); }
 .footer-main { padding: 72px var(--pad) 80px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
 .footer-brand .logo img { width: 120px; margin-bottom: 36px; }
-.footer-brand h4 { font-size: 28px; margin-bottom: 28px; }
+.footer-brand__name { font-size: 28px; margin-bottom: 28px; }
 .footer-brand .k { color: var(--muted); margin-bottom: 24px; }
-.footer-brand h4.city { margin-bottom: 20px; }
+.footer-brand__name.city { margin-bottom: 20px; }
 .footer-brand address { font-style: normal; max-width: 340px; line-height: 1.5; }
 .footer-links .k { color: var(--muted); display: block; margin-bottom: 20px; }
 .footer-links ul { display: flex; flex-direction: column; gap: 24px; margin-bottom: 32px; }
@@ -258,7 +258,7 @@ h4 { font-family: var(--font-head); font-weight: 400; font-size: 24px; letter-sp
 .member { border: 1px solid var(--line); }
 .member .media { aspect-ratio: 1 / 0.94; }
 .member__body { padding: 36px 32px; }
-.member h4 { margin-bottom: 10px; }
+.member h3 { margin-bottom: 10px; }
 .member .role { color: var(--orange); margin-bottom: 14px; }
 
 /* Service detail */
@@ -286,7 +286,7 @@ h4 { font-family: var(--font-head); font-weight: 400; font-size: 24px; letter-sp
 .form .btn { justify-self: start; margin-top: 8px; }
 .form .hp { position: absolute; left: -9999px; opacity: 0; height: 0; }
 .assoc { padding: 96px var(--pad); background: var(--orange); color: #fff; display: flex; flex-direction: column; justify-content: center; }
-.assoc h4 { font-size: 28px; margin-bottom: 44px; font-weight: 300; }
+.assoc h3 { font-size: 28px; margin-bottom: 44px; font-weight: 300; }
 .assoc h3 { font-family: var(--font-body); font-weight: 500; font-size: 30px; letter-spacing: 0; margin-bottom: 18px; }
 .assoc p { font-size: 20px; color: rgba(255,255,255,.95); max-width: 600px; margin-bottom: 44px; line-height: 1.45; }
 .assoc p:last-child { margin-bottom: 0; }

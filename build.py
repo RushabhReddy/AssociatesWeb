@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 # Site-wide settings
 # ---------------------------------------------------------------------------
 SITE_URL = "https://www.capratikgujarathi.com"
-SITE_NAME = "Pratik Gujrathi & Associates"
+SITE_NAME = "Pratik Gujarathi & Associates"
 DEFAULT_DESC = (
     "Chartered Accountants in Pune offering tax, audit, GST, company law and "
     "co-operative society services. One team for your compliance, since 2016."
@@ -199,8 +199,8 @@ FAQ = [
 ]
 
 TEAM = [
-    ("CA Pratik Gujrathi", "Founder", "FCA, M.Com", "team-pratik"),
-    ("CS Arpita Gujrathi", "Company Secretary", "FCS, DTL, B.Com", "team-arpita"),
+    ("CA Pratik Gujarathi", "Founder", "FCA, M.Com", "team-pratik"),
+    ("CS Arpita Gujarathi", "Company Secretary", "FCS, DTL, B.Com", "team-arpita"),
     ("Arjun Malghe", "Senior Auditor", "GDC&A, M.Com", "team-arjun"),
     ("Shivshankar Randale", "Tax, Audit & Accounts", "CA Finalist, GDC&A, M.Com, LLB", "team-shivshankar"),
     ("Abhijit Lawadkar", "Income Tax & GST", "M.Com, GDC&A", "team-abhijit"),
@@ -292,9 +292,9 @@ def footer() -> str:
   <div class="wrap footer-main">
     <div class="footer-brand">
       <a class="logo" href="/"><img src="/assets/img/logo.svg" alt="PG&amp;A Chartered Accountants" width="120" height="52"></a>
-      <h4>Pratik Gujarathi &amp; Associates</h4>
+      <div class="footer-brand__name">Pratik Gujarathi &amp; Associates</div>
       <p class="k">Head Office</p>
-      <h4 class="city">Pune</h4>
+      <div class="footer-brand__name city">Pune</div>
       <address>{addr}</address>
     </div>
     <div class="footer-links">
@@ -355,6 +355,8 @@ def org_jsonld() -> str:
         "url": SITE_URL,
         "email": EMAIL,
         "telephone": "+91" + PHONE_WHATSAPP.replace(" ", ""),
+        "logo": f"{SITE_URL}/assets/img/logo.svg",
+        "image": f"{SITE_URL}/assets/img/og-image.jpg",
         "foundingDate": "2016",
         "address": {
             "@type": "PostalAddress",
@@ -374,7 +376,7 @@ def org_jsonld() -> str:
 # ---------------------------------------------------------------------------
 def home() -> str:
     stats = "".join(
-        f'<div class="stats__item"><div class="stats__num" data-count="{n}" data-suffix="{s}">0{s}</div><div class="stats__cap">{esc(c)}</div></div>'
+        f'<div class="stats__item"><div class="stats__num" data-count="{n}" data-suffix="{s}">{n}{s}</div><div class="stats__cap">{esc(c)}</div></div>'
         for n, s, c in STATS
     )
     feats = "".join(f'<div class="features__item">{ICONS[i]}<span>{esc(f)}</span></div>' for i, f in FEATURES)
@@ -399,7 +401,7 @@ def home() -> str:
     </div>
     <div class="stats">{stats}</div>
   </div>
-  <div class="media hero__media"><img src="/assets/img/team-hero.webp" alt="The Pratik Gujrathi &amp; Associates team" fetchpriority="high"></div>
+  <div class="media hero__media"><img src="/assets/img/team-hero.webp" alt="The Pratik Gujarathi &amp; Associates team" fetchpriority="high"></div>
 </section>
 
 <section class="section split wrap">
@@ -413,10 +415,10 @@ def home() -> str:
 </section>
 
 <section class="section split wrap split--media-first">
-  <div class="media" style="aspect-ratio:1.24/1"><img src="/assets/img/pratik-portrait.webp" alt="CA Pratik Gujrathi" loading="lazy"></div>
+  <div class="media" style="aspect-ratio:1.24/1"><img src="/assets/img/pratik-portrait.webp" alt="CA Pratik Gujarathi" loading="lazy"></div>
   <div class="quote-block border-l">
     <blockquote>Good accounting is quiet. It keeps your deadlines met, your filings clean, and your surprises few. That's the firm we set out to build, and the standard we hold ourselves to.</blockquote>
-    <cite>CA PRATIK GUJRATHI</cite>
+    <cite>CA PRATIK GUJARATHI</cite>
     <div class="cred">FCA, M.Com</div>
   </div>
 </section>
@@ -448,11 +450,11 @@ def home() -> str:
   <div class="firms">
     <div class="firm">
       <img src="/assets/img/ca-india.svg" alt="CA India" width="64" height="48">
-      <div><h4>Pratik Gujrathi &amp; Associates</h4><p>Chartered Accountants and a member firm of ICAI, providing assurance, taxation, FEMA and advisory services.</p></div>
+      <div><h3>Pratik Gujarathi &amp; Associates</h3><p>Chartered Accountants and a member firm of ICAI, providing assurance, taxation, FEMA and advisory services.</p></div>
     </div>
     <div class="firm">
       <img src="/assets/img/cs-logo.svg" alt="Company Secretaries" width="64" height="48">
-      <div><h4>Arpita Gujrathi &amp; Associates</h4><p>Company Secretaries, specializing in corporate, legal, secretarial, restructuring and joint venture services.</p></div>
+      <div><h3>Arpita Gujarathi &amp; Associates</h3><p>Company Secretaries, specializing in corporate, legal, secretarial, restructuring and joint venture services.</p></div>
     </div>
   </div>
 </section>
@@ -481,18 +483,18 @@ def home() -> str:
 
 def about() -> str:
     stats = "".join(
-        f'<div class="stats__item"><div class="stats__num" data-count="{n}" data-suffix="{s}">0{s}</div><div class="stats__cap">{esc(c if c != "Years in practice" else "Years of practice")}</div></div>'
+        f'<div class="stats__item"><div class="stats__num" data-count="{n}" data-suffix="{s}">{n}{s}</div><div class="stats__cap">{esc(c if c != "Years in practice" else "Years of practice")}</div></div>'
         for n, s, c in STATS
     )
     members = "".join(
-        f'<div class="member"><div class="media"><img src="/assets/img/{img}.webp" alt="{esc(n)}" width="800" height="752"></div><div class="member__body"><h4>{esc(n)}</h4><div class="role">{esc(r)}</div><div>{esc(q)}</div></div></div>'
+        f'<div class="member"><div class="media"><img src="/assets/img/{img}.webp" alt="{esc(n)}" width="800" height="752"></div><div class="member__body"><h3>{esc(n)}</h3><div class="role">{esc(r)}</div><div>{esc(q)}</div></div></div>'
         for n, r, q, img in TEAM
     )
     body = page_head_band("About Us") + f"""<section class="section split wrap">
   <div class="split--text" style="display:flex;flex-direction:column;justify-content:center">
     <span class="label">Our Story</span>
     <h2 style="margin-bottom:36px">A decade of tax, audit and compliance - Done right</h2>
-    <p class="lede">Pratik Gujrathi &amp; Associates was founded in 2016 on a simple idea: a business should be able to get tax, audit, company law and compliance from one team that knows its file. What began as a small Pune practice is now a 15-member team of Chartered Accountants, Company Secretaries and advisors. We have come to look after more than 300 companies and businesses across 25 sectors, and we still work the way we started: close to our clients, straight with our advice, and steady on the deadlines that matter.</p>
+    <p class="lede">Pratik Gujarathi &amp; Associates was founded in 2016 on a simple idea: a business should be able to get tax, audit, company law and compliance from one team that knows its file. What began as a small Pune practice is now a 15-member team of Chartered Accountants, Company Secretaries and advisors. We have come to look after more than 300 companies and businesses across 25 sectors, and we still work the way we started: close to our clients, straight with our advice, and steady on the deadlines that matter.</p>
   </div>
   <div class="media" style="min-height:560px"><img src="/assets/img/about-story.webp" alt="" loading="lazy"></div>
 </section>
@@ -516,7 +518,7 @@ def about() -> str:
   <div class="team">{members}</div>
 </section>
 """
-    return head("About Us", "Founded in 2016, Pratik Gujrathi & Associates is a 15-member team of Chartered Accountants, Company Secretaries and advisors in Pune.", "/about/") + header() + body + newsletter() + footer()
+    return head("About Us", "Founded in 2016, Pratik Gujarathi & Associates is a 15-member team of Chartered Accountants, Company Secretaries and advisors in Pune.", "/about/") + header() + body + newsletter() + footer()
 
 
 def services_index() -> str:
@@ -567,10 +569,10 @@ def contact() -> str:
     </form>
   </div>
   <div class="assoc">
-    <h4>Associated firms</h4>
-    <h3>Pratik Prakash Gujrathi HUF</h3>
+    <h3>Associated firms</h3>
+    <h3>Pratik Prakash Gujarathi HUF</h3>
     <p>408, Unicorn Bliss Society, Off Vishal Garden, Shikrapur Road, Chakan, Tal. Khed</p>
-    <h3>Arpita Gujrathi &amp; Associates</h3>
+    <h3>Arpita Gujarathi &amp; Associates</h3>
     <p>Office No. 1 &amp; 2, Marutrao Ghule Patsanstha Complex, in front of Saisimran Petrol Pump, Newasa, Tal. Newasa, Maharashtra 414603</p>
   </div>
 </section>
@@ -581,7 +583,7 @@ def contact() -> str:
   <div>Office No. 90A, Second Floor, Kumar Prestige Point, Bajirao Road, Pune 411 002</div>
 </section>
 """
-    return head("Contact", "Get in touch with Pratik Gujrathi & Associates, Chartered Accountants in Pune. Call, WhatsApp or send us a message.", "/contact/") + header() + body + newsletter() + footer()
+    return head("Contact", "Get in touch with Pratik Gujarathi & Associates, Chartered Accountants in Pune. Call, WhatsApp or send us a message.", "/contact/") + header() + body + newsletter() + footer()
 
 
 def thank_you() -> str:

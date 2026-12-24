@@ -41,17 +41,6 @@
       });
     }, { threshold: 0.4 });
     nums.forEach(function (n) { io.observe(n); });
-    /* Safety net: show final values even if the observer never fires. */
-    setTimeout(function () {
-      nums.forEach(function (n) {
-        if (n.textContent === "0" + (n.getAttribute("data-suffix") || "")) {
-          n.textContent = n.getAttribute("data-count") + (n.getAttribute("data-suffix") || "");
-          io.unobserve(n);
-        }
-      });
-    }, 8000);
-  } else {
-    nums.forEach(function (n) { n.textContent = n.getAttribute("data-count") + (n.getAttribute("data-suffix") || ""); });
   }
 
   /* Process tabs with auto-advance */
