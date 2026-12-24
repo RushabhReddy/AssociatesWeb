@@ -48,7 +48,7 @@
   if (process) {
     var tabs = process.querySelectorAll(".process__tab");
     var panels = process.querySelectorAll(".process__panel");
-    var idx = 0, timer = null, interval = 6000;
+    var idx = 0, timer = null, interval = 4000;
     process.style.setProperty("--tab-ms", interval + "ms");
     function show(i) {
       idx = i;

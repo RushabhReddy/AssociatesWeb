@@ -183,11 +183,19 @@ FEATURES = [
     ("call", "Straight advice from a CA who actually picks up."),
 ]
 
+# Step icons from the original How We Work component.
+PROCESS_ICONS = [
+    '<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M 0 7.5 C 0 3.358 3.358 0 7.5 0 C 11.642 0 15 3.358 15 7.5 C 15 11.642 11.642 15 7.5 15 C 3.358 15 0 11.642 0 7.5 Z" fill-opacity="0" fill="currentColor" transform="translate(3 3)"/><path d="M 0 7.5 C 0 3.358 3.358 0 7.5 0 C 11.642 0 15 3.358 15 7.5 C 15 11.642 11.642 15 7.5 15 C 3.358 15 0 11.642 0 7.5 Z" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(3 3)"/><path d="M 0 0 L 5.197 5.197" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(15.803 15.803)"/></svg>',
+    '<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M 16.5 4.5 L 0 4.5 L 0 0.75 C 0 0.336 0.336 0 0.75 0 L 15.75 0 C 16.164 0 16.5 0.336 16.5 0.75 Z" fill-opacity="0" fill="currentColor" transform="translate(3.75 3.75)"/><path d="M 0.75 16.5 C 0.336 16.5 0 16.164 0 15.75 L 0 0.75 C 0 0.336 0.336 0 0.75 0 L 15.75 0 C 16.164 0 16.5 0.336 16.5 0.75 L 16.5 15.75 C 16.5 16.164 16.164 16.5 15.75 16.5 Z" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(3.75 3.75)"/><path d="M 0 0 L 0 3" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(16.5 2.25)"/><path d="M 0 0 L 0 3" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(7.5 2.25)"/><path d="M 0 0 L 16.5 0" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(3.75 8.25)"/><path d="M 0 2.25 L 2.25 4.5 L 6.75 0" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(8.625 12)"/></svg>',
+    '<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M 0 9 C 0 4.029 4.029 0 9 0 C 13.971 0 18 4.029 18 9 C 18 13.971 13.971 18 9 18 C 4.029 18 0 13.971 0 9 Z" fill-opacity="0" fill="currentColor" transform="translate(3 3)"/><path d="M 0 3 L 2.25 5.25 L 7.5 0" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(8.25 9.75)"/><path d="M 0 9 C 0 4.029 4.029 0 9 0 C 13.971 0 18 4.029 18 9 C 18 13.971 13.971 18 9 18 C 4.029 18 0 13.971 0 9 Z" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(3 3)"/></svg>',
+    '<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M 9 0 C 4.029 0 0 4.029 0 9 C 0 13.971 4.029 18 9 18 C 13.971 18 18 13.971 18 9 C 18 4.029 13.971 0 9 0 Z M 10.5 10.5 L 4.5 13.5 L 7.5 7.5 L 13.5 4.5 Z" fill-opacity="0" fill="currentColor" transform="translate(3 3)"/><path d="M 0 9 C 0 4.029 4.029 0 9 0 C 13.971 0 18 4.029 18 9 C 18 13.971 13.971 18 9 18 C 4.029 18 0 13.971 0 9 Z" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(3 3)"/><path d="M 9 0 L 3 3 L 0 9 L 6 6 Z" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(7.5 7.5)"/></svg>',
+]
+
 PROCESS = [
     ("Understand", "Know the full picture", "We start by getting to know your business, your books and what you actually need, so nothing is built on guesswork.", "process-understand"),
-    ("Plan", "Always a step ahead", "We map out the filings, deadlines and tax positions ahead of time, and flag anything that needs attention early.", "process-plan"),
+    ("Plan", "Ahead of every deadline", "We map out the filings, deadlines and tax positions ahead of time, and flag anything that needs attention early.", "process-plan"),
     ("Execute", "Done right, and on time", "We take care of the returns, audits and compliance, accurately and on time, with one team accountable throughout.", "process-execute"),
-    ("Advise", "Ahead of every deadline", "We keep you posted on changes that affect you and plan for what's next, so nothing catches you off guard.", "process-advise"),
+    ("Advise", "Always a step ahead", "We keep you posted on changes that affect you and plan for what's next, so nothing catches you off guard.", "process-advise"),
 ]
 
 FAQ = [
@@ -381,12 +389,15 @@ def home() -> str:
     )
     feats = "".join(f'<div class="features__item">{ICONS[i]}<span>{esc(f)}</span></div>' for i, f in FEATURES)
     tabs = "".join(
-        f'<button class="process__tab" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="t">{esc(t)}</span></button>'
+        f'<button class="process__tab" role="tab" aria-selected="false"><span class="t">{esc(t)}</span><span class="bar"><i></i></span></button>'
         for t, _, _, _ in PROCESS
     )
     panels = "".join(
-        f'<div class="process__panel" role="tabpanel"><div class="media"><img src="/assets/img/{img}.webp" alt="" loading="lazy"></div><div><h3>{esc(h)}</h3><p>{esc(d)}</p></div></div>'
-        for _, h, d, img in PROCESS
+        f'<div class="process__panel" role="tabpanel">'
+        f'<div class="process__content"><div class="process__icon">{PROCESS_ICONS[k]}</div><h3>{esc(h)}</h3><p>{esc(d)}</p></div>'
+        f'<div class="process__media"><img src="/assets/img/{img}.webp" alt="" width="1200" height="1200"{"" if k == 0 else " loading=\"lazy\""}></div>'
+        f'</div>'
+        for k, (_, h, d, img) in enumerate(PROCESS)
     )
     faq = "".join(
         f'<div class="faq__item"><button class="faq__q" aria-expanded="false">{esc(q)}</button><div class="faq__a"><div><p>{esc(a)}</p></div></div></div>'
@@ -466,7 +477,7 @@ def home() -> str:
   </div>
   <div class="process">
     <div class="process__tabs" role="tablist">{tabs}</div>
-    <div class="process__panels">{panels}</div>
+    <div class="process__stage">{panels}</div>
   </div>
 </section>
 
