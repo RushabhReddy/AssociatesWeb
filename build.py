@@ -166,13 +166,21 @@ SERVICES = [
     },
 ]
 
+# Material outline icons for the home page feature blocks (Apache 2.0, Google).
+ICONS = {
+    'done': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19L21 7l-1.4-1.4z"/></svg>',
+    'celebration': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m2 22l14-5l-9-9zm10.35-5.82L5.3 18.7l2.52-7.05zm2.18-3.65l5.59-5.59a1.25 1.25 0 0 1 1.77 0l.59.59l1.06-1.06l-.59-.59a2.76 2.76 0 0 0-3.89 0l-5.59 5.59zm-4.47-5.65l-.59.59l1.06 1.06l.59-.59a2.76 2.76 0 0 0 0-3.89l-.59-.59l-1.06 1.07l.59.59c.48.48.48 1.28 0 1.76m7 5l-1.59 1.59l1.06 1.06l1.59-1.59a1.25 1.25 0 0 1 1.77 0l1.61 1.61l1.06-1.06l-1.61-1.61a2.76 2.76 0 0 0-3.89 0m-2-6l-3.59 3.59l1.06 1.06l3.59-3.59a2.76 2.76 0 0 0 0-3.89l-1.59-1.59l-1.06 1.06l1.59 1.59c.48.49.48 1.29 0 1.77"/></svg>',
+    'verified-user': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12c5.16-1.26 9-6.45 9-12V5zm7 10c0 4.52-2.98 8.69-7 9.93c-4.02-1.24-7-5.41-7-9.93V6.3l7-3.11l7 3.11zm-11.59.59L6 13l4 4l8-8l-1.41-1.42L10 14.17z"/></svg>',
+    'call': '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M6.54 5c.06.89.21 1.76.45 2.59l-1.2 1.2c-.41-1.2-.67-2.47-.76-3.79zm9.86 12.02c.85.24 1.72.39 2.6.45v1.49c-1.32-.09-2.59-.35-3.8-.75zM7.5 3H4c-.55 0-1 .45-1 1c0 9.39 7.61 17 17 17c.55 0 1-.45 1-1v-3.49c0-.55-.45-1-1-1c-1.24 0-2.45-.2-3.57-.57a.8.8 0 0 0-.31-.05c-.26 0-.51.1-.71.29l-2.2 2.2a15.15 15.15 0 0 1-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02A11.4 11.4 0 0 1 8.5 4c0-.55-.45-1-1-1"/></svg>',
+}
+
 STATS = [("10", "+", "Years in practice"), ("300", "+", "Companies served"), ("25", "+", "Sectors served")]
 
 FEATURES = [
-    "One team for tax, audit, company law and FEMA.",
-    "A decade of experience across 25+ sectors.",
-    "We deal with the tax notices, so you don't.",
-    "Straight advice from a CA who actually picks up.",
+    ("done", "One team for tax, audit, company law and FEMA."),
+    ("celebration", "A decade of experience across 25+ sectors."),
+    ("verified-user", "We deal with the tax notices, so you don't."),
+    ("call", "Straight advice from a CA who actually picks up."),
 ]
 
 PROCESS = [
@@ -228,19 +236,23 @@ def head(title: str, desc: str, path: str, og_image: str = "/assets/img/og-image
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE_URL}{og_image}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 {jsonld}</head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 """
 
 
 def header() -> str:
-    links = "".join(f'<a href="{h}">{esc(l)}</a>' for l, h in NAV)
+    links = "".join(f'<a href="{h}">{esc(l)}</a>' for l, h in NAV) + '<a class="nav__cta" href="/contact/">Get in Touch</a>'
     return f"""<header class="site-header">
   <div class="wrap pad">
     <a class="logo" href="/" aria-label="{esc(SITE_NAME)} home"><img src="/assets/img/logo.svg" alt="PG&amp;A Chartered Accountants" width="80" height="35"></a>
@@ -249,7 +261,7 @@ def header() -> str:
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
 </header>
-<main>
+<main id="main">
 """
 
 
@@ -295,7 +307,7 @@ def footer() -> str:
       <span class="k">Contact</span>
       <ul class="tight">
         <li>Board Line : {board}</li>
-        <li>Whats app : <a href="{wa_tel}">{PHONE_WHATSAPP}</a></li>
+        <li>WhatsApp : <a href="{wa_tel}">{PHONE_WHATSAPP}</a></li>
         <li>Direct Line : <a href="{direct_tel}">{PHONE_DIRECT}</a></li>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
       </ul>
@@ -365,7 +377,7 @@ def home() -> str:
         f'<div class="stats__item"><div class="stats__num" data-count="{n}" data-suffix="{s}">0{s}</div><div class="stats__cap">{esc(c)}</div></div>'
         for n, s, c in STATS
     )
-    feats = "".join(f'<div class="features__item">{esc(f)}</div>' for f in FEATURES)
+    feats = "".join(f'<div class="features__item">{ICONS[i]}<span>{esc(f)}</span></div>' for i, f in FEATURES)
     tabs = "".join(
         f'<button class="process__tab" role="tab" aria-selected="false"><span class="bar"><i></i></span><span class="t">{esc(t)}</span></button>'
         for t, _, _, _ in PROCESS
