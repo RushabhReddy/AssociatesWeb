@@ -70,9 +70,14 @@ post to `FORM_EMAIL` and redirect to `/thank-you/`.
 
 ## Analytics
 
-Set `GA_ID` in `build.py` to the firm's Google Analytics 4 measurement id
-(`G-XXXXXXXXXX`, from Analytics → Admin → Data streams) and rebuild. Leave it
-empty and no analytics script is emitted.
+`GTM_ID` in `build.py` holds the firm's Google Tag Manager container
+(`GTM-WV4747NB`). Every page loads the container in the head, with the usual
+noscript fallback after `<body>`. What actually gets measured is configured
+inside Tag Manager: the container needs a Google Analytics 4 configuration tag
+with the property's `G-` measurement id, published, before any data flows.
+
+`GA_ID` is an alternative for a direct Analytics install without Tag Manager;
+set it to the `G-` id and rebuild. Leave both empty to emit no tracking.
 
 ## Deploying to GitHub Pages
 

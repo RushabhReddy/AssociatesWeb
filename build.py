@@ -54,7 +54,8 @@ SOCIAL = {
     "youtube": "https://www.youtube.com/@capratikgujrathi",
     "facebook": "https://facebook.com",  # placeholder until the firm shares its page
 }
-GA_ID = os.environ.get("GA_ID", "")  # Google Analytics 4 measurement id, e.g. G-XXXXXXXXXX; empty = no analytics
+GTM_ID = os.environ.get("GTM_ID", "GTM-WV4747NB")  # Google Tag Manager container; empty = no tag manager
+GA_ID = os.environ.get("GA_ID", "")  # Google Analytics 4 measurement id (G-XXXXXXXXXX) for a direct gtag install; empty = none
 DESIGNER = "Marm Studio"
 
 NAV = [("Home", "/"), ("About", "/about/"), ("Services", "/services/"), ("Contact", "/contact/")]
@@ -298,7 +299,7 @@ def head(title: str, desc: str, path: str, og_image: str = "/assets/img/og-image
 <link rel="stylesheet" href="/assets/css/style.css">
 {analytics()}{jsonld}</head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+{gtm_noscript()}<a class="skip-link" href="#main">Skip to content</a>
 """
 
 
@@ -420,15 +421,32 @@ def org_jsonld() -> str:
             "addressCountry": "IN",
         },
         "areaServed": "Pune, India",
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:00", "closes": "19:00",
+        }],
         "sameAs": [SOCIAL["linkedin"], SOCIAL["youtube"]],
     }
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 
-def analytics() -> str:
-    if not GA_ID:
+def gtm_noscript() -> str:
+    if not GTM_ID:
         return ""
-    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+    return f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
+
+
+def analytics() -> str:
+    out = ""
+    if GTM_ID:
+        out += ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+                "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+                "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})"
+                f"(window,document,'script','dataLayer','{GTM_ID}');</script>\n")
+    if not GA_ID:
+        return out
+    return out + (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
             f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}",{{anonymize_ip:true}});</script>\n')
 
 
