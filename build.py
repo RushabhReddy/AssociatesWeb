@@ -494,7 +494,7 @@ def home() -> str:
     <p class="lede" style="margin-bottom:40px">From a single return to a full audit, every client gets the same attention, the same care, and answers you can act on.</p>
     <a class="btn" href="/contact/">Book a Consultation</a>
   </div>
-  <div class="media" style="min-height:560px"><img src="/assets/img/desk-review.webp" alt="" loading="lazy"></div>
+  <div class="media media--tall"><img src="/assets/img/desk-review.webp" alt="" loading="lazy"></div>
 </section>
 
 <section class="section split wrap">
@@ -551,13 +551,13 @@ def about() -> str:
     <h2 style="margin-bottom:36px">A decade of tax, audit and compliance - Done right</h2>
     <p class="lede">Pratik Gujarathi &amp; Associates was founded in 2016 on a simple idea: a business should be able to get tax, audit, company law and compliance from one team that knows its file. What began as a small Pune practice is now a 15-member team of Chartered Accountants, Company Secretaries and advisors. We have come to look after more than 300 companies and businesses across 25 sectors, and we still work the way we started: close to our clients, straight with our advice, and steady on the deadlines that matter.</p>
   </div>
-  <div class="media" style="min-height:560px"><img src="/assets/img/about-story.webp" alt="Two members of the team discussing a client file in the Pune office" loading="lazy"{focus("about-story")}></div>
+  <div class="media media--tall"><img src="/assets/img/about-story.webp" alt="Two members of the team discussing a client file in the Pune office" loading="lazy"{focus("about-story")}></div>
 </section>
 
 <section class="section wrap"><div class="stats stats--orange" style="border-top:0">{stats}</div></section>
 
 <section class="section split wrap split--media-first">
-  <div class="media" style="min-height:560px"><img src="/assets/img/about-vision.webp" alt="The team around a meeting table with laptops" loading="lazy"{focus("about-vision")}></div>
+  <div class="media media--tall"><img src="/assets/img/about-vision.webp" alt="The team around a meeting table with laptops" loading="lazy"{focus("about-vision")}></div>
   <div class="split--text border-l" style="display:flex;flex-direction:column;justify-content:center">
     <span class="label">Vision</span>
     <h2 style="margin-bottom:36px">To be the one firm a business never outgrows</h2>
