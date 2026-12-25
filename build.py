@@ -37,6 +37,7 @@ LOOPS_GROUP_CONTACT = "Contact"         # userGroup set on contact-form enquirie
 # fallback destination when LOOPS_FORM_URL is empty. First submission triggers
 # a one-time activation email to this address.
 FORM_EMAIL = "ca.pratikgujrathi@gmail.com"
+MAPS_LINK = "https://maps.app.goo.gl/o6KgAxqwhfERQbr66"  # Google Maps pin for the head office
 PHONE_BOARD = ["020-24486060", "020-48558358"]
 PHONE_WHATSAPP = "9168 606060"
 PHONE_DIRECT = "9168 616161"
@@ -340,7 +341,7 @@ def footer() -> str:
       <div class="footer-brand__name">Pratik Gujarathi &amp; Associates</div>
       <p class="k">Head Office</p>
       <div class="footer-brand__name city">Pune</div>
-      <address>{addr}</address>
+      <address><a href="{MAPS_LINK}" target="_blank" rel="noopener">{addr}</a></address>
     </div>
     <div class="footer-links">
       <span class="k">Pages</span>
@@ -412,6 +413,33 @@ def org_jsonld() -> str:
             "addressCountry": "IN",
         },
         "areaServed": "Pune, India",
+    }
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+
+def contact_jsonld() -> str:
+    import json
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "url": SITE_URL + "/contact/",
+        "mainEntity": {
+            "@type": "AccountingService",
+            "name": SITE_NAME,
+            "url": SITE_URL,
+            "email": EMAIL,
+            "telephone": "+91" + PHONE_WHATSAPP.replace(" ", ""),
+            "hasMap": MAPS_LINK,
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Office No. 90A, Second Floor, Kumar Prestige Point, Bajirao Road, 283 Shukrawar Peth",
+                "addressLocality": "Pune", "addressRegion": "Maharashtra", "postalCode": "411002", "addressCountry": "IN",
+            },
+            "contactPoint": [
+                {"@type": "ContactPoint", "telephone": "+91-" + PHONE_BOARD[0], "contactType": "customer service", "areaServed": "IN"},
+                {"@type": "ContactPoint", "telephone": "+91" + PHONE_WHATSAPP.replace(" ", ""), "contactType": "customer service", "areaServed": "IN"},
+            ],
+        },
     }
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
@@ -649,10 +677,10 @@ def contact() -> str:
 <section class="contact-strip wrap">
   <a href="tel:+919168606060">+91 9168606060</a>
   <a href="mailto:{EMAIL}">{EMAIL}</a>
-  <div>Office No. 90A, Second Floor, Kumar Prestige Point, Bajirao Road, Pune 411 002</div>
+  <a href="{MAPS_LINK}" target="_blank" rel="noopener">Office No. 90A, Second Floor, Kumar Prestige Point, Bajirao Road, Pune 411 002</a>
 </section>
 """
-    return head("Contact", "Get in touch with Pratik Gujarathi & Associates, Chartered Accountants in Pune. Call, WhatsApp or send us a message.", "/contact/") + header() + body + newsletter() + footer()
+    return head("Contact", "Get in touch with Pratik Gujarathi & Associates, Chartered Accountants in Pune. Call, WhatsApp or send us a message.", "/contact/", jsonld=contact_jsonld()) + header() + body + newsletter() + footer()
 
 
 def thank_you() -> str:

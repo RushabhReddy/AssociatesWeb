@@ -249,6 +249,7 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 .footer-brand .k { color: var(--muted); margin-bottom: 24px; }
 .footer-brand__name.city { margin-bottom: 20px; }
 .footer-brand address { font-style: normal; max-width: 340px; line-height: 1.5; }
+.footer-brand address a:hover { color: var(--orange); }
 .footer-links .k { color: var(--muted); display: block; margin-bottom: 20px; }
 .footer-links ul { display: flex; flex-direction: column; gap: 24px; margin-bottom: 32px; }
 .footer-links ul.tight { gap: 24px; }
@@ -314,6 +315,7 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 .contact-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
 .contact-strip a, .contact-strip div { padding: 150px 32px; text-align: center; border-right: 1px solid var(--line); font-size: 18px; display: flex; align-items: center; justify-content: center; }
 .contact-strip > :last-child { border-right: 0; }
+.contact-strip a:hover { color: var(--orange); }
 .notice { background: var(--bg-soft); border: 1px solid var(--line); padding: 16px 20px; color: var(--muted); border-radius: 2px; }
 
 /* 404 */
