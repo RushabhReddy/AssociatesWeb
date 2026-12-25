@@ -624,25 +624,65 @@ def services_index() -> str:
   </div>
 </section>
 """
-    return head("Services", "Direct tax, GST, audit and assurance, company law and secretarial, FEMA and international tax, and co-operative society services in Pune.", "/services/") + header() + body + newsletter() + footer()
+    return head("Services", "Direct tax, GST, audit and assurance, company law and secretarial, FEMA and international tax, and co-operative society services in Pune.", "/services/", jsonld=services_jsonld()) + header() + body + newsletter() + footer()
+
+
+SERVICE_IMAGES = {  # (width, height, alt) for the banner on each service page
+    "service-direct-tax": (1600, 873, "Income tax return paperwork on a desk"),
+    "service-gst": (1600, 1060, "GST invoices and a returns dashboard"),
+    "service-audit": (1600, 873, "A GST reconciliation schedule under a magnifying glass"),
+    "service-company-law": (1600, 873, "Company incorporation and ROC filing documents"),
+    "service-fema": (1600, 1073, "Foreign remittance and FEMA compliance papers"),
+    "service-societies": (1600, 873, "A housing society building and its accounts"),
+}
+
+
+def service_jsonld(s: dict) -> str:
+    import json
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": s["title"],
+        "description": s["summary"],
+        "url": f"{SITE_URL}/services/{s['slug']}/",
+        "serviceType": s["title"],
+        "areaServed": {"@type": "City", "name": "Pune"},
+        "provider": {"@type": "AccountingService", "name": SITE_NAME, "url": SITE_URL, "telephone": "+91" + PHONE_WHATSAPP.replace(" ", "")},
+    }
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+
+def services_jsonld() -> str:
+    import json
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Services",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": s["title"], "url": f"{SITE_URL}/services/{s['slug']}/"}
+            for i, s in enumerate(SERVICES)
+        ],
+    }
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 
 def service_page(s: dict) -> str:
     intro = "".join(f"<p>{esc(p)}</p>" for p in s["intro"])
     items = "".join(f"<li>{esc(i)}</li>" for i in s["handle"])
+    w, h, alt = SERVICE_IMAGES[s["image"]]
     body = page_head_band(s["title"], "Service") + f"""<section class="section wrap">
   <div class="article">
-    <div class="media"><img src="/assets/img/{s['image']}.webp" alt=""></div>
+    <div class="media"><img src="/assets/img/{s['image']}.webp" alt="{esc(alt)}" width="{w}" height="{h}"></div>
     <div class="article__body">
       {intro}
-      <h3>What we handle:</h3>
+      <h2 class="h3">What we handle:</h2>
       <ul>{items}</ul>
       <p class="closing">{esc(s['closing'])}</p>
     </div>
   </div>
 </section>
 """
-    return head(s["title"], s["summary"], f"/services/{s['slug']}/") + header() + body + newsletter() + footer()
+    return head(s["title"], s["summary"], f"/services/{s['slug']}/", jsonld=service_jsonld(s)) + header() + body + newsletter() + footer()
 
 
 def contact() -> str:
