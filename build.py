@@ -49,7 +49,12 @@ ADDRESS_LINES = [
     "Office No. 90A, Second Floor, Kumar Prestige Point, Bajirao Road, 283 Shukrawar Peth,",
     "Pune 411 002",
 ]
-SOCIAL = {"linkedin": "https://linkedin.com", "facebook": "https://facebook.com"}
+SOCIAL = {
+    "linkedin": "https://www.linkedin.com/in/ca-pratik-gujrathi-4a14b4223/",
+    "youtube": "https://www.youtube.com/@capratikgujrathi",
+    "facebook": "https://facebook.com",  # placeholder until the firm shares its page
+}
+GA_ID = os.environ.get("GA_ID", "")  # Google Analytics 4 measurement id, e.g. G-XXXXXXXXXX; empty = no analytics
 DESIGNER = "Marm Studio"
 
 NAV = [("Home", "/"), ("About", "/about/"), ("Services", "/services/"), ("Contact", "/contact/")]
@@ -257,6 +262,7 @@ TEAM = [
 # ---------------------------------------------------------------------------
 ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>'
 ICON_LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9h3zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.9c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6V19h-3V9h2.9v1.4a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.7 2 3.7 4.7z"/></svg>'
+ICON_YT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a2.9 2.9 0 0 0-2-2C19.2 4.7 12 4.7 12 4.7s-7.2 0-9 .5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 .5 12a30 30 0 0 0 .5 4.8 2.9 2.9 0 0 0 2 2c1.8.5 9 .5 9 .5s7.2 0 9-.5a2.9 2.9 0 0 0 2-2 30 30 0 0 0 .5-4.8 30 30 0 0 0-.5-4.8zM9.7 15.1V8.9l6 3.1-6 3.1z"/></svg>'
 ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.4v3.3h2.8V22z"/></svg>'
 
 
@@ -290,7 +296,7 @@ def head(title: str, desc: str, path: str, og_image: str = "/assets/img/og-image
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
-{jsonld}</head>
+{analytics()}{jsonld}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 """
@@ -359,6 +365,7 @@ def footer() -> str:
       </ul>
       <div class="social">
         <a href="{SOCIAL['linkedin']}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">{ICON_LI}</a>
+        <a href="{SOCIAL['youtube']}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">{ICON_YT}</a>
         <a href="{SOCIAL['facebook']}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{ICON_FB}</a>
       </div>
     </div>
@@ -413,8 +420,16 @@ def org_jsonld() -> str:
             "addressCountry": "IN",
         },
         "areaServed": "Pune, India",
+        "sameAs": [SOCIAL["linkedin"], SOCIAL["youtube"]],
     }
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+
+def analytics() -> str:
+    if not GA_ID:
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+            f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}",{{anonymize_ip:true}});</script>\n')
 
 
 def contact_jsonld() -> str:

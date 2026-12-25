@@ -68,6 +68,12 @@ activation email to that inbox; click the link in it once.
 If `LOOPS_FORM_URL` is left empty, both forms fall back to a plain FormSubmit
 post to `FORM_EMAIL` and redirect to `/thank-you/`.
 
+## Analytics
+
+Set `GA_ID` in `build.py` to the firm's Google Analytics 4 measurement id
+(`G-XXXXXXXXXX`, from Analytics → Admin → Data streams) and rebuild. Leave it
+empty and no analytics script is emitted.
+
 ## Deploying to GitHub Pages
 
 1. Push this repository to GitHub.
