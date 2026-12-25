@@ -29,7 +29,7 @@ EMAIL = "info@capratikgujarathi.com"
 # Settings -> Forms -> copy the endpoint. It looks like
 #   https://app.loops.so/api/newsletter-form/clxxxxxxxxxxxx
 # Leave empty and the forms fall back to FormSubmit (plain email) instead.
-LOOPS_FORM_URL = os.environ.get("LOOPS_FORM_URL", "")
+LOOPS_FORM_URL = os.environ.get("LOOPS_FORM_URL", "https://app.loops.so/api/newsletter-form/cmqi2ypvp0mpv0jyely1j9lmu")
 LOOPS_GROUP_NEWSLETTER = "Newsletter"   # userGroup set on newsletter signups
 LOOPS_GROUP_CONTACT = "Contact"         # userGroup set on contact-form enquiries
 # Inbox that gets a plain-email copy of every contact-form enquiry (via
