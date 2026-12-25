@@ -7,6 +7,7 @@ beyond the Python standard library.
 """
 from __future__ import annotations
 
+import json
 import os
 from html import escape as esc
 from pathlib import Path
@@ -267,8 +268,9 @@ ICON_YT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a2.9 2.9 
 ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.4v3.3h2.8V22z"/></svg>'
 
 
-def head(title: str, desc: str, path: str, og_image: str = "/assets/img/og-image.jpg", jsonld: str = "") -> str:
+def head(title: str, desc: str, path: str, og_image: str = "/assets/img/og-image.jpg", jsonld: str = "", index: bool = True) -> str:
     url = SITE_URL + path
+    robots = "index, follow, max-image-preview:large" if index else "noindex, follow"
     full_title = title if SITE_NAME in title else f"{title} | {SITE_NAME}"
     return f"""<!doctype html>
 <html lang="en">
@@ -284,16 +286,22 @@ def head(title: str, desc: str, path: str, og_image: str = "/assets/img/og-image
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{SITE_URL}{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(SITE_NAME)} website, Chartered Accountants in Pune">
+<meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(full_title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE_URL}{og_image}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="twitter:image:alt" content="{esc(SITE_NAME)} website, Chartered Accountants in Pune">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -412,6 +420,8 @@ def org_jsonld() -> str:
         "logo": f"{SITE_URL}/assets/img/logo.svg",
         "image": f"{SITE_URL}/assets/img/og-image.jpg",
         "foundingDate": "2016",
+        "hasMap": MAPS_LINK,
+        "priceRange": "₹₹",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Office No. 90A, Second Floor, Kumar Prestige Point, Bajirao Road, 283 Shukrawar Peth",
@@ -530,7 +540,7 @@ def home() -> str:
     </div>
     <div class="stats">{stats}</div>
   </div>
-  <div class="media hero__media"><img src="/assets/img/team-hero.webp" alt="The Pratik Gujarathi &amp; Associates team" fetchpriority="high"{focus("team-hero")}></div>
+  <div class="media hero__media"><img src="/assets/img/team-hero.webp" alt="The Pratik Gujarathi &amp; Associates team" width="1440" height="1033" fetchpriority="high"{focus("team-hero")}></div>
 </section>
 
 <section class="section split wrap">
@@ -544,7 +554,7 @@ def home() -> str:
 </section>
 
 <section class="section split wrap split--media-first">
-  <div class="media" style="aspect-ratio:1.24/1"><img src="/assets/img/pratik-portrait.webp" alt="CA Pratik Gujarathi" loading="lazy"{focus("pratik-portrait")}></div>
+  <div class="media" style="aspect-ratio:1.24/1"><img src="/assets/img/pratik-portrait.webp" alt="CA Pratik Gujarathi" width="1000" height="1273" loading="lazy"{focus("pratik-portrait")}></div>
   <div class="quote-block border-l">
     <blockquote>Good accounting is quiet. It keeps your deadlines met, your filings clean, and your surprises few. That's the firm we set out to build, and the standard we hold ourselves to.</blockquote>
     <cite>CA PRATIK GUJARATHI</cite>
@@ -568,7 +578,7 @@ def home() -> str:
     <p class="lede" style="margin-bottom:40px">From a single return to a full audit, every client gets the same attention, the same care, and answers you can act on.</p>
     <a class="btn" href="/contact/">Book a Consultation</a>
   </div>
-  <div class="media media--tall"><img src="/assets/img/desk-review.webp" alt="" loading="lazy"></div>
+  <div class="media media--tall"><img src="/assets/img/desk-review.webp" alt="" width="1440" height="786" loading="lazy"></div>
 </section>
 
 <section class="section split wrap">
@@ -625,13 +635,13 @@ def about() -> str:
     <h2 style="margin-bottom:36px">A decade of tax, audit and compliance - Done right</h2>
     <p class="lede">Pratik Gujarathi &amp; Associates was founded in 2016 on a simple idea: a business should be able to get tax, audit, company law and compliance from one team that knows its file. What began as a small Pune practice is now a 15-member team of Chartered Accountants, Company Secretaries and advisors. We have come to look after more than 300 companies and businesses across 25 sectors, and we still work the way we started: close to our clients, straight with our advice, and steady on the deadlines that matter.</p>
   </div>
-  <div class="media media--tall"><img src="/assets/img/about-story.webp" alt="Two members of the team discussing a client file in the Pune office" loading="lazy"{focus("about-story")}></div>
+  <div class="media media--tall"><img src="/assets/img/about-story.webp" alt="Two members of the team discussing a client file in the Pune office" width="1000" height="1341" loading="lazy"{focus("about-story")}></div>
 </section>
 
 <section class="section wrap"><div class="stats stats--orange" style="border-top:0">{stats}</div></section>
 
 <section class="section split wrap split--media-first">
-  <div class="media media--tall"><img src="/assets/img/about-vision.webp" alt="The team around a meeting table with laptops" loading="lazy"{focus("about-vision")}></div>
+  <div class="media media--tall"><img src="/assets/img/about-vision.webp" alt="The team around a meeting table with laptops" width="1440" height="966" loading="lazy"{focus("about-vision")}></div>
   <div class="split--text border-l" style="display:flex;flex-direction:column;justify-content:center">
     <span class="label">Vision</span>
     <h2 style="margin-bottom:36px">To be the one firm a business never outgrows</h2>
@@ -661,12 +671,12 @@ def services_index() -> str:
 
 
 SERVICE_IMAGES = {  # (width, height, alt) for the banner on each service page
-    "service-direct-tax": (1600, 873, "Income tax return paperwork on a desk"),
-    "service-gst": (1600, 1060, "GST invoices and a returns dashboard"),
-    "service-audit": (1600, 873, "A GST reconciliation schedule under a magnifying glass"),
-    "service-company-law": (1600, 873, "Company incorporation and ROC filing documents"),
-    "service-fema": (1600, 1073, "Foreign remittance and FEMA compliance papers"),
-    "service-societies": (1600, 873, "A housing society building and its accounts"),
+    "service-direct-tax": (1440, 786, "Income tax return paperwork on a desk"),
+    "service-gst": (1440, 954, "GST invoices and a returns dashboard"),
+    "service-audit": (1440, 786, "A GST reconciliation schedule under a magnifying glass"),
+    "service-company-law": (1440, 786, "Company incorporation and ROC filing documents"),
+    "service-fema": (1440, 966, "Foreign remittance and FEMA compliance papers"),
+    "service-societies": (1440, 786, "A housing society building and its accounts"),
 }
 
 
@@ -764,7 +774,7 @@ def thank_you() -> str:
   <a class="btn" href="/">Back to Home</a>
 </section>
 """
-    return head("Thank you", "Your message has been sent.", "/thank-you/") + header() + body + footer()
+    return head("Thank you", "Your message has been sent.", "/thank-you/", index=False) + header() + body + footer()
 
 
 def not_found() -> str:
@@ -779,7 +789,7 @@ def not_found() -> str:
   </div>
 </section>
 """
-    return head("Page not found", "The page you are looking for does not exist.", "/404.html") + header() + body + footer()
+    return head("Page not found", "The page you are looking for does not exist.", "/404.html", index=False) + header() + body + footer()
 
 
 # ---------------------------------------------------------------------------
@@ -790,6 +800,18 @@ def write(path: str, content: str) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content, encoding="utf-8")
     print(f"  {path}")
+
+
+def last_change_date() -> str:
+    """Date of the last commit touching the site's sources, for the sitemap; today if git is unavailable."""
+    import datetime, subprocess
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "build.py", "assets"], capture_output=True, text=True, cwd=ROOT, check=True).stdout.strip()
+        if out:
+            return out
+    except Exception:
+        pass
+    return datetime.date.today().isoformat()
 
 
 def main() -> None:
@@ -808,8 +830,15 @@ def main() -> None:
         write(path, html)
 
     urls = ["/", "/about/", "/services/", "/contact/"] + [f"/services/{s['slug']}/" for s in SERVICES]
+    lastmod = last_change_date()
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap += "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+    sitemap += "".join(f"  <url><loc>{SITE_URL}{u}</loc><lastmod>{lastmod}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    write("/site.webmanifest", json.dumps({
+        "name": SITE_NAME, "short_name": "PG&A", "start_url": "/", "display": "browser",
+        "background_color": "#ffffff", "theme_color": "#ffffff",
+        "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"}],
+    }, indent=2) + "\n")
     write("/sitemap.xml", sitemap)
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     print("Done.")
