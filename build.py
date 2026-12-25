@@ -191,6 +191,30 @@ PROCESS_ICONS = [
     '<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M 9 0 C 4.029 0 0 4.029 0 9 C 0 13.971 4.029 18 9 18 C 13.971 18 18 13.971 18 9 C 18 4.029 13.971 0 9 0 Z M 10.5 10.5 L 4.5 13.5 L 7.5 7.5 L 13.5 4.5 Z" fill-opacity="0" fill="currentColor" transform="translate(3 3)"/><path d="M 0 9 C 0 4.029 4.029 0 9 0 C 13.971 0 18 4.029 18 9 C 18 13.971 13.971 18 9 18 C 4.029 18 0 13.971 0 9 Z" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(3 3)"/><path d="M 9 0 L 3 3 L 0 9 L 6 6 Z" fill="transparent" stroke-dasharray="" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke="currentColor" transform="translate(7.5 7.5)"/></svg>',
 ]
 
+# Focal point of each photo (CSS object-position) so faces stay in frame
+# whatever the crop. Values come from the original Framer site.
+FOCUS = {
+    "team-hero": "50% 30%",
+    "pratik-portrait": "50.4% 16.4%",
+    "desk-review": "50% 50%",
+    "process-understand": "51.4% 18.1%",
+    "process-plan": "53.8% 40.7%",
+    "process-execute": "50% 50%",
+    "process-advise": "58% 23%",
+    "about-story": "50% 0%",
+    "about-vision": "0% 0%",
+    "team-pratik": "50.9% 16.3%",
+    "team-arpita": "50.2% 20.8%",
+    "team-arjun": "51.4% 20.8%",
+    "team-shivshankar": "51% 25.9%",
+    "team-abhijit": "50.4% 22.3%",
+    "team-samruddhi": "50% 50%",
+}
+
+def focus(name):
+    pos = FOCUS.get(name)
+    return f' style="object-position:{pos}"' if pos else ""
+
 PROCESS = [
     ("Understand", "Know the full picture", "We start by getting to know your business, your books and what you actually need, so nothing is built on guesswork.", "process-understand"),
     ("Plan", "Ahead of every deadline", "We map out the filings, deadlines and tax positions ahead of time, and flag anything that needs attention early.", "process-plan"),
@@ -395,7 +419,7 @@ def home() -> str:
     panels = "".join(
         f'<div class="process__panel" role="tabpanel">'
         f'<div class="process__content"><div class="process__icon">{PROCESS_ICONS[k]}</div><h3>{esc(h)}</h3><p>{esc(d)}</p></div>'
-        f'<div class="process__media"><img src="/assets/img/{img}.webp" alt="" width="1200" height="1200"{"" if k == 0 else " loading=\"lazy\""}></div>'
+        f'<div class="process__media"><img src="/assets/img/{img}.webp" alt="" width="1200" height="1200"{focus(img)}{"" if k == 0 else " loading=\"lazy\""}></div>'
         f'</div>'
         for k, (_, h, d, img) in enumerate(PROCESS)
     )
@@ -412,7 +436,7 @@ def home() -> str:
     </div>
     <div class="stats">{stats}</div>
   </div>
-  <div class="media hero__media"><img src="/assets/img/team-hero.webp" alt="The Pratik Gujarathi &amp; Associates team" fetchpriority="high"></div>
+  <div class="media hero__media"><img src="/assets/img/team-hero.webp" alt="The Pratik Gujarathi &amp; Associates team" fetchpriority="high"{focus("team-hero")}></div>
 </section>
 
 <section class="section split wrap">
@@ -426,7 +450,7 @@ def home() -> str:
 </section>
 
 <section class="section split wrap split--media-first">
-  <div class="media" style="aspect-ratio:1.24/1"><img src="/assets/img/pratik-portrait.webp" alt="CA Pratik Gujarathi" loading="lazy"></div>
+  <div class="media" style="aspect-ratio:1.24/1"><img src="/assets/img/pratik-portrait.webp" alt="CA Pratik Gujarathi" loading="lazy"{focus("pratik-portrait")}></div>
   <div class="quote-block border-l">
     <blockquote>Good accounting is quiet. It keeps your deadlines met, your filings clean, and your surprises few. That's the firm we set out to build, and the standard we hold ourselves to.</blockquote>
     <cite>CA PRATIK GUJARATHI</cite>
@@ -498,7 +522,7 @@ def about() -> str:
         for n, s, c in STATS
     )
     members = "".join(
-        f'<div class="member"><div class="media"><img src="/assets/img/{img}.webp" alt="{esc(n)}" width="800" height="752"></div><div class="member__body"><h3>{esc(n)}</h3><div class="role">{esc(r)}</div><div>{esc(q)}</div></div></div>'
+        f'<div class="member"><div class="media"><img src="/assets/img/{img}.webp" alt="{esc(n)}" width="800" height="752"{focus(img)}></div><div class="member__body"><h3>{esc(n)}</h3><div class="role">{esc(r)}</div><div>{esc(q)}</div></div></div>'
         for n, r, q, img in TEAM
     )
     body = page_head_band("About Us") + f"""<section class="section split wrap">
@@ -507,13 +531,13 @@ def about() -> str:
     <h2 style="margin-bottom:36px">A decade of tax, audit and compliance - Done right</h2>
     <p class="lede">Pratik Gujarathi &amp; Associates was founded in 2016 on a simple idea: a business should be able to get tax, audit, company law and compliance from one team that knows its file. What began as a small Pune practice is now a 15-member team of Chartered Accountants, Company Secretaries and advisors. We have come to look after more than 300 companies and businesses across 25 sectors, and we still work the way we started: close to our clients, straight with our advice, and steady on the deadlines that matter.</p>
   </div>
-  <div class="media" style="min-height:560px"><img src="/assets/img/about-story.webp" alt="" loading="lazy"></div>
+  <div class="media" style="min-height:560px"><img src="/assets/img/about-story.webp" alt="" loading="lazy"{focus("about-story")}></div>
 </section>
 
 <section class="section wrap"><div class="stats stats--orange" style="border-top:0">{stats}</div></section>
 
 <section class="section split wrap split--media-first">
-  <div class="media" style="min-height:560px"><img src="/assets/img/about-vision.webp" alt="" loading="lazy"></div>
+  <div class="media" style="min-height:560px"><img src="/assets/img/about-vision.webp" alt="" loading="lazy"{focus("about-vision")}></div>
   <div class="split--text border-l" style="display:flex;flex-direction:column;justify-content:center">
     <span class="label">Vision</span>
     <h2 style="margin-bottom:36px">To be the one firm a business never outgrows</h2>
