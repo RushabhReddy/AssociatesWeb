@@ -166,7 +166,9 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 .services { padding: 0 var(--pad) 96px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px 0; }
 .service-card {
   padding: 8px 40px 40px 0; border-right: 1px solid var(--line); margin-right: 0; display: block; position: relative;
+  transition: padding-right .3s cubic-bezier(.44,0,.56,1);
 }
+@media (min-width: 901px) { .service-card:hover, .service-card:focus-visible { padding-right: 92px; } }
 .service-card:nth-child(3n) { border-right: 1px solid var(--line); }
 .service-card:nth-child(3n+2), .service-card:nth-child(3n) { padding-left: 64px; }
 .service-card__num { color: var(--orange-dark); font-size: 18px; margin-bottom: 22px; display: block; }
@@ -174,6 +176,16 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 .service-card p { color: var(--muted); line-height: 1.5; max-width: 340px; }
 .service-card__more { display: inline-block; margin-top: 28px; color: var(--orange-dark); opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
 .service-card:hover .service-card__more { opacity: 1; transform: none; }
+/* Desktop hover: an orange strip with an arrow slides open on the card's right edge, as on the Framer site */
+.service-card__go {
+  position: absolute; top: 0; bottom: 0; right: 0; width: 0; overflow: hidden; opacity: 0;
+  display: flex; align-items: center; justify-content: center; background: var(--orange); color: #fff;
+  transition: width .3s cubic-bezier(.44,0,.56,1), opacity .2s;
+}
+.service-card__go svg { width: 24px; height: 24px; flex: none; }
+.service-card:hover .service-card__go, .service-card:focus-visible .service-card__go { width: 72px; opacity: 1; }
+.service-card:hover .service-card__more { opacity: 0; }
+@media (min-width: 901px) { .service-card__more { display: none; } }
 
 /* Orange panel */
 .panel--orange { background: var(--orange); color: #fff; padding: 96px var(--pad); display: flex; flex-direction: column; justify-content: center; }
@@ -377,7 +389,8 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
   .section-head { padding: 64px var(--pad) 40px; }
   .services { grid-template-columns: 1fr; gap: 0; padding-bottom: 64px; }
   .service-card { padding: 40px 0 !important; border-right: 0 !important; border-bottom: 1px solid var(--line); }
-  .service-card__more { opacity: 1; transform: none; }
+  .service-card__more { opacity: 1 !important; transform: none; }
+  .service-card__go { display: none; }
   .process__tabs { grid-template-columns: 1fr 1fr; }
   .process__tab { padding: 16px; min-height: 64px; }
   .team { grid-template-columns: 1fr; }

@@ -404,6 +404,7 @@ def services_grid() -> str:
       <h3>{esc(s['title'])}</h3>
       <p>{esc(s['summary'])}</p>
       <span class="service-card__more">See Details</span>
+      <span class="service-card__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z" fill="currentColor"/></svg></span>
     </a>""")
     return "\n".join(cards)
 
