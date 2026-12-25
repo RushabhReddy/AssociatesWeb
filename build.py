@@ -666,7 +666,7 @@ def contact() -> str:
     </form>
   </div>
   <div class="assoc">
-    <h3>Associated firms</h3>
+    <h3 class="assoc__title">Associated firms</h3>
     <h3>Pratik Prakash Gujarathi HUF</h3>
     <p>408, Unicorn Bliss Society, Off Vishal Garden, Shikrapur Road, Chakan, Tal. Khed</p>
     <h3>Arpita Gujarathi &amp; Associates</h3>
