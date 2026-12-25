@@ -84,6 +84,9 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 .btn:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
 .btn--outline { background: transparent; border-color: #fff; color: #fff; }
 .btn--outline:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+.btn--line { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn--line:hover { background: transparent; border-color: var(--ink); }
+.btn[disabled] { opacity: .6; cursor: default; }
 
 /* Skip link */
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--orange); color: #fff; padding: 10px 16px; border-radius: 2px; }
@@ -236,6 +239,7 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 }
 .newsletter input::placeholder { color: var(--muted); }
 .newsletter .btn { height: 56px; padding: 0 32px; }
+.newsletter .form__status { color: #fff; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); }
@@ -298,6 +302,10 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--orange); }
 .form .btn { justify-self: start; margin-top: 8px; }
 .form .hp { position: absolute; left: -9999px; opacity: 0; height: 0; }
+.form__status { margin-top: 20px; max-width: 600px; font-size: 17px; line-height: 1.5; }
+.form__status[hidden] { display: none; }
+.form__status--error { color: #b3261e; }
+.newsletter .form__status--error { color: #fff; text-decoration: underline; }
 .assoc { padding: 96px var(--pad); background: var(--orange); color: #fff; display: flex; flex-direction: column; justify-content: center; }
 .assoc h3 { font-size: 28px; margin-bottom: 44px; font-weight: 300; }
 .assoc h3 { font-family: var(--font-body); font-weight: 500; font-size: 30px; letter-spacing: 0; margin-bottom: 18px; }
@@ -311,6 +319,7 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 /* 404 */
 .notfound { padding: 160px var(--pad); min-height: 60vh; }
 .notfound p { color: var(--muted); margin: 24px 0 36px; }
+.notfound .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Responsive */
 @media (max-width: 1100px) {

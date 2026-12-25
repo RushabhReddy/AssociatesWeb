@@ -44,11 +44,29 @@ the site must be served from the domain root, not a sub-folder.
 
 ## Forms
 
-The contact form and the newsletter box post to [FormSubmit](https://formsubmit.co),
-a free form-to-email relay that needs no account. The receiving inbox is set by
-`FORM_EMAIL` in `build.py`. The first submission triggers a one-time activation
-email to that inbox; click the link in it and every later submission is delivered
-normally. Successful submissions redirect to `/thank-you/`.
+Both forms (the contact form and the "Stay updated" box) submit to
+[Loops](https://loops.so), as the original Framer site did. Each submission adds
+or updates a contact in Loops, and the Loops automation set up by the firm sends
+the thank-you email.
+
+1. In Loops, open **Settings → Forms** and copy the form endpoint. It looks like
+   `https://app.loops.so/api/newsletter-form/clxxxxxxxxxxxx`.
+2. Paste it into `LOOPS_FORM_URL` in `build.py` and rebuild.
+
+What gets sent:
+
+| Form | Fields | `userGroup` | After success |
+|---|---|---|---|
+| Stay updated | `email` | `Newsletter` | Thank-you message shown in place |
+| Contact | `firstName`, `email`, `phone`, `helpTopic`, `notes` | `Contact` | Redirect to `/thank-you/` |
+
+The contact form also sends a plain-email copy of each enquiry to `FORM_EMAIL`
+through [FormSubmit](https://formsubmit.co), so new messages land in an inbox
+without anyone watching Loops. The first submission triggers a one-time
+activation email to that inbox; click the link in it once.
+
+If `LOOPS_FORM_URL` is left empty, both forms fall back to a plain FormSubmit
+post to `FORM_EMAIL` and redirect to `/thank-you/`.
 
 ## Deploying to GitHub Pages
 

@@ -23,7 +23,19 @@ DEFAULT_DESC = (
     "co-operative society services. One team for your compliance, since 2016."
 )
 EMAIL = "info@capratikgujarathi.com"
-# Inbox that receives contact-form and newsletter submissions (via formsubmit.co).
+# Loops (https://loops.so) form endpoint. Both forms submit here, exactly as the
+# Framer site did: the contact gets added to Loops and the client's Loops
+# automation sends the thank-you email. Get it from the Loops dashboard:
+# Settings -> Forms -> copy the endpoint. It looks like
+#   https://app.loops.so/api/newsletter-form/clxxxxxxxxxxxx
+# Leave empty and the forms fall back to FormSubmit (plain email) instead.
+LOOPS_FORM_URL = os.environ.get("LOOPS_FORM_URL", "")
+LOOPS_GROUP_NEWSLETTER = "Newsletter"   # userGroup set on newsletter signups
+LOOPS_GROUP_CONTACT = "Contact"         # userGroup set on contact-form enquiries
+# Inbox that gets a plain-email copy of every contact-form enquiry (via
+# formsubmit.co), so nobody has to watch Loops for new messages. Also the
+# fallback destination when LOOPS_FORM_URL is empty. First submission triggers
+# a one-time activation email to this address.
 FORM_EMAIL = "ca.pratikgujrathi@gmail.com"
 PHONE_BOARD = ["020-24486060", "020-48558358"]
 PHONE_WHATSAPP = "9168 606060"
@@ -302,13 +314,14 @@ def newsletter() -> str:
   <div class="wrap">
     <span class="label">Stay updated</span>
     <h2>Never miss a deadline</h2>
-    <form action="https://formsubmit.co/{FORM_EMAIL}" method="POST">
+    <form action="https://formsubmit.co/{FORM_EMAIL}" method="POST" data-loops="{LOOPS_FORM_URL}" data-group="{LOOPS_GROUP_NEWSLETTER}" data-done="Thank you, you&#39;re on the list. We&#39;ll email you before the deadlines that matter.">
       <input type="hidden" name="_subject" value="Newsletter signup from capratikgujarathi.com">
       <input type="hidden" name="_next" value="{SITE_URL}/thank-you/">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <input type="email" name="email" placeholder="Your Email" required aria-label="Your email">
       <button class="btn btn--outline" type="submit">Send</button>
     </form>
+    <p class="form__status" role="status" aria-live="polite" hidden></p>
   </div>
 </section>
 """
@@ -610,17 +623,18 @@ def contact() -> str:
     body = page_head_band("Contact") + f"""<section class="section split wrap">
   <div class="contact-form">
     <h2>Leave Us A Message</h2>
-    <form class="form" action="https://formsubmit.co/{FORM_EMAIL}" method="POST">
+    <form class="form" action="https://formsubmit.co/{FORM_EMAIL}" method="POST" data-loops="{LOOPS_FORM_URL}" data-group="{LOOPS_GROUP_CONTACT}" data-next="/thank-you/" data-notify="{FORM_EMAIL}">
       <input type="hidden" name="_subject" value="New enquiry from capratikgujarathi.com">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="{SITE_URL}/thank-you/">
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
-      <div><label for="f-name">Full Name*</label><input id="f-name" type="text" name="name" placeholder="Your name" required></div>
+      <div><label for="f-name">Full Name*</label><input id="f-name" type="text" name="firstName" placeholder="Your name" required></div>
       <div><label for="f-email">Email*</label><input id="f-email" type="email" name="email" placeholder="email@example.com" required></div>
       <div><label for="f-phone">Phone*</label><input id="f-phone" type="tel" name="phone" placeholder="Enter 10-digit WhatsApp number" inputmode="numeric" pattern="[0-9]{{10}}" maxlength="10" required></div>
-      <div><label for="f-topic">What do you need help with?*</label><select id="f-topic" name="topic" required><option value="" disabled selected>Select…</option>{opts}</select></div>
-      <div><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="A few lines about what you need" maxlength="300"></textarea></div>
+      <div><label for="f-topic">What do you need help with?*</label><select id="f-topic" name="helpTopic" required><option value="" disabled selected>Select…</option>{opts}</select></div>
+      <div><label for="f-msg">Message</label><textarea id="f-msg" name="notes" placeholder="A few lines about what you need" maxlength="300"></textarea></div>
       <button class="btn" type="submit">Send Message</button>
+      <p class="form__status" role="status" aria-live="polite" hidden></p>
     </form>
   </div>
   <div class="assoc">
@@ -656,8 +670,12 @@ def not_found() -> str:
     body = """<section class="notfound wrap">
   <span class="label">404</span>
   <h1>Page not found</h1>
-  <p>The page you are looking for does not exist or has moved.</p>
-  <a class="btn" href="/">Back to Home</a>
+  <p>The page you are looking for does not exist or has moved. Try one of these instead.</p>
+  <div class="actions">
+    <a class="btn" href="/">Back to Home</a>
+    <a class="btn btn--line" href="/services/">Our Services</a>
+    <a class="btn btn--line" href="/contact/">Contact Us</a>
+  </div>
 </section>
 """
     return head("Page not found", "The page you are looking for does not exist.", "/404.html") + header() + body + footer()

@@ -43,6 +43,67 @@
     nums.forEach(function (n) { io.observe(n); });
   }
 
+  /* Forms: submit to Loops in the background, show a thank-you in place
+     (newsletter) or go to the thank-you page (contact). A form without a
+     Loops endpoint falls back to a normal POST to FormSubmit. */
+  document.querySelectorAll("form[data-loops]").forEach(function (form) {
+    var url = form.getAttribute("data-loops");
+    if (!url) return;
+    var status = form.parentNode.querySelector(".form__status") || form.querySelector(".form__status");
+    var btn = form.querySelector('[type="submit"]');
+    function say(msg, isError) {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.toggle("form__status--error", !!isError);
+      status.hidden = false;
+    }
+    function notifyInbox(fields) {
+      var inbox = form.getAttribute("data-notify");
+      if (!inbox) return;
+      var copy = {};
+      Object.keys(fields).forEach(function (k) { copy[k] = fields[k]; });
+      copy._subject = (form.querySelector('[name="_subject"]') || {}).value || "Website enquiry";
+      copy._template = "table";
+      return fetch("https://formsubmit.co/ajax/" + inbox, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(copy)
+      }).catch(function () {});
+    }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var honey = form.querySelector('[name="_honey"]');
+      if (honey && honey.value) return;
+      var fields = {};
+      new FormData(form).forEach(function (v, k) { if (k.charAt(0) !== "_") fields[k] = v; });
+      var body = new URLSearchParams(fields);
+      body.append("userGroup", form.getAttribute("data-group") || "");
+      var label = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "Sending\u2026"; }
+      if (status) status.hidden = true;
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString()
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        var ok = res && (res.success === true || /already/i.test(res.message || ""));
+        if (!ok) throw new Error((res && res.message) || "Request failed");
+        var next = form.getAttribute("data-next");
+        var after = function () {
+          if (next) { location.href = next; return; }
+          form.reset();
+          say(form.getAttribute("data-done") || "Thank you, you're on the list.");
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+        };
+        var p = notifyInbox(fields);
+        if (p) { p.then(after, after); } else { after(); }
+      }).catch(function () {
+        say("Sorry, that didn't go through. Please try again, or WhatsApp us on 9168 606060.", true);
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      });
+    });
+  });
+
   /* Process tabs with auto-advance */
   var process = document.querySelector(".process");
   if (process) {
