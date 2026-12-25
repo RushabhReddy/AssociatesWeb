@@ -106,7 +106,7 @@ h4, .firm h3, .member h3, .footer-brand__name { font-family: var(--font-head); f
 .logo img { width: 80px; height: auto; }
 .nav { display: flex; gap: 40px; justify-content: center; }
 .nav a { padding: 6px 0; transition: color .2s; }
-.nav a:hover, .nav a.is-active { color: var(--orange); }
+.nav a:hover, .nav a.is-active { color: var(--orange-dark); }
 .nav .nav__cta { display: none; }
 .header-cta { justify-self: end; align-self: center; }
 .nav-toggle {
