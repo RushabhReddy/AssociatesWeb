@@ -403,6 +403,26 @@ def org_jsonld() -> str:
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 
+def team_jsonld() -> str:
+    """Organization with founder and staff, for the About page."""
+    import json
+    def person(name, role, img):
+        return {"@type": "Person", "name": name, "jobTitle": role, "image": f"{SITE_URL}/assets/img/{img}.webp",
+                "worksFor": {"@type": "Organization", "name": SITE_NAME}}
+    data = {
+        "@context": "https://schema.org",
+        "@type": "AccountingService",
+        "name": SITE_NAME,
+        "url": SITE_URL + "/about/",
+        "foundingDate": "2016",
+        "founder": person(*TEAM[0][:2], TEAM[0][3]),
+        "employee": [person(n, r, img) for n, r, _, img in TEAM[1:] if img != "team-samruddhi"] + [person(*TEAM[5][:2], TEAM[5][3]) | {"image": None}],
+    }
+    for e in data["employee"]:
+        if e.get("image") is None: del e["image"]
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+
 # ---------------------------------------------------------------------------
 # Pages
 # ---------------------------------------------------------------------------
@@ -531,13 +551,13 @@ def about() -> str:
     <h2 style="margin-bottom:36px">A decade of tax, audit and compliance - Done right</h2>
     <p class="lede">Pratik Gujarathi &amp; Associates was founded in 2016 on a simple idea: a business should be able to get tax, audit, company law and compliance from one team that knows its file. What began as a small Pune practice is now a 15-member team of Chartered Accountants, Company Secretaries and advisors. We have come to look after more than 300 companies and businesses across 25 sectors, and we still work the way we started: close to our clients, straight with our advice, and steady on the deadlines that matter.</p>
   </div>
-  <div class="media" style="min-height:560px"><img src="/assets/img/about-story.webp" alt="" loading="lazy"{focus("about-story")}></div>
+  <div class="media" style="min-height:560px"><img src="/assets/img/about-story.webp" alt="Two members of the team discussing a client file in the Pune office" loading="lazy"{focus("about-story")}></div>
 </section>
 
 <section class="section wrap"><div class="stats stats--orange" style="border-top:0">{stats}</div></section>
 
 <section class="section split wrap split--media-first">
-  <div class="media" style="min-height:560px"><img src="/assets/img/about-vision.webp" alt="" loading="lazy"{focus("about-vision")}></div>
+  <div class="media" style="min-height:560px"><img src="/assets/img/about-vision.webp" alt="The team around a meeting table with laptops" loading="lazy"{focus("about-vision")}></div>
   <div class="split--text border-l" style="display:flex;flex-direction:column;justify-content:center">
     <span class="label">Vision</span>
     <h2 style="margin-bottom:36px">To be the one firm a business never outgrows</h2>
@@ -553,7 +573,7 @@ def about() -> str:
   <div class="team">{members}</div>
 </section>
 """
-    return head("About Us", "Founded in 2016, Pratik Gujarathi & Associates is a 15-member team of Chartered Accountants, Company Secretaries and advisors in Pune.", "/about/") + header() + body + newsletter() + footer()
+    return head("About Us", "Founded in 2016, Pratik Gujarathi & Associates is a 15-member team of Chartered Accountants, Company Secretaries and advisors in Pune.", "/about/", jsonld=team_jsonld()) + header() + body + newsletter() + footer()
 
 
 def services_index() -> str:
