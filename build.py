@@ -54,8 +54,8 @@ SOCIAL = {
     "youtube": "https://www.youtube.com/@capratikgujrathi",
     "facebook": "https://facebook.com",  # placeholder until the firm shares its page
 }
-GTM_ID = os.environ.get("GTM_ID", "GTM-WV4747NB")  # Google Tag Manager container; empty = no tag manager
-GA_ID = os.environ.get("GA_ID", "")  # Google Analytics 4 measurement id (G-XXXXXXXXXX) for a direct gtag install; empty = none
+GTM_ID = os.environ.get("GTM_ID", "")  # Google Tag Manager container; empty = no tag manager
+GA_ID = os.environ.get("GA_ID", "G-W8VETQMQHP")  # Google Analytics 4 measurement id (G-XXXXXXXXXX) for a direct gtag install; empty = none
 DESIGNER = "Marm Studio"
 
 NAV = [("Home", "/"), ("About", "/about/"), ("Services", "/services/"), ("Contact", "/contact/")]

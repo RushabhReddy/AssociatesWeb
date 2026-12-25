@@ -70,14 +70,12 @@ post to `FORM_EMAIL` and redirect to `/thank-you/`.
 
 ## Analytics
 
-`GTM_ID` in `build.py` holds the firm's Google Tag Manager container
-(`GTM-WV4747NB`). Every page loads the container in the head, with the usual
-noscript fallback after `<body>`. What actually gets measured is configured
-inside Tag Manager: the container needs a Google Analytics 4 configuration tag
-with the property's `G-` measurement id, published, before any data flows.
+`GA_ID` in `build.py` holds the firm's Google Analytics 4 measurement id
+(`G-W8VETQMQHP`); every page loads the gtag script with it. Set it empty to
+emit no tracking.
 
-`GA_ID` is an alternative for a direct Analytics install without Tag Manager;
-set it to the `G-` id and rebuild. Leave both empty to emit no tracking.
+`GTM_ID` is an alternative: a Google Tag Manager container id. Use one or the
+other, not both, or page views are counted twice.
 
 ## Deploying to GitHub Pages
 
